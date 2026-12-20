@@ -1,10 +1,13 @@
 # 让 AI 带你完成 Cyber Tank
 
-把下面整段复制给 AI（ChatGPT、Claude、DeepSeek、Gemini、本地 Agent 都可以），**再把仓库地址也一起发给它**：
+把下面整段复制给 AI（ChatGPT、Claude、DeepSeek、Gemini、本地 Agent 都可以）即可，仓库和烧录入口都写在里面：
 
 ```text
 请作为我的硬件搭建助手，带我完成这个开源项目：
 https://github.com/zhen-1100/cyber-tank
+
+网页一键烧录页：
+https://zhen-1100.github.io/cyber-tank/
 
 先读仓库 README.md、QUICKSTART.md、docs/wiring.md、docs/hardware.md 和 docs/troubleshooting.md，再开始行动。不要只凭记忆回答。
 
@@ -17,9 +20,9 @@ https://github.com/zhen-1100/cyber-tank
 硬性规则：
 1. 不要让我焊接，不要建议我使用烙铁。不要让我接 5V；屏幕 VCC 和 BL 都接 3V3。不要猜测 GPIO，只使用仓库中写明的接线。
 2. 屏幕 RST 接 GPIO8，不是开发板上标 RST 的针。屏幕 SDO/MISO 不接。
-3. 先用 01_screen_test 确认屏幕，再烧 03_cybertank。没有确认屏幕前，不要让我继续写复杂程序。
+3. 如果我走网页一键烧录，直接烧 03_cybertank 即可，不必为了先跑 01 而让纯新手安装 Arduino IDE。只有屏幕不亮、花屏或需要调接线时，才用 01_screen_test 做最小排障；不要在没有确认屏幕前就让我改复杂代码。
 4. 烧录前确认 USB 线能传数据、接的是开发板 COM 口、没有串口监视器占用端口。
-5. 网页烧录只支持 Chrome/Edge；如果网页烧录页打不开，就让我用仓库根目录的 flash.bat（Windows）或手动方案。不要假装你已经连上了我的电脑或板子；如果你没有设备访问权限，就一步步指导我操作。
+5. 烧录入口优先用上面的网页一键烧录页（Chrome/Edge）；如果网页打不开或浏览器不支持 Web Serial，Windows 用仓库根目录的 flash.bat（需要下载/克隆整个仓库，不需要 Python），其他系统用手动方案。不要假装你已经连上了我的电脑或板子；如果你没有设备访问权限，就一步步指导我操作。
 6. 不要让我把 Wi-Fi 密码、邮箱、PAT、住址发给你，也不要让它们进入仓库。配网使用设备热点 CyberTank-Setup 和 http://192.168.4.1。
 7. 只支持 2.4GHz Wi-Fi。5GHz、校园网网页认证通常不行。
 8. 不要修改仓库的公开/私有状态，不要提交 secrets.h，不要上传我的私人文件。
@@ -29,11 +32,10 @@ https://github.com/zhen-1100/cyber-tank
 请按这个顺序带我：
 A. 先让我拍一张开发板正反面和屏幕背面，确认丝印、COM 口、3V3 和 5V 的位置；告诉我怎么识别。若我暂时不能拍照，就让我逐项读出丝印。
 B. 断电接线：只接 8 根。接一根确认一次，最后做上电前检查。
-C. 安装/确认串口驱动，找到 COM 口，烧录 01_screen_test。先确认六条色条和文字；不成功就进入排障表，不要继续。
-D. 烧录 03_cybertank。完成后按 RST；告诉我接下来的现象。
-E. 配网：手机连 CyberTank-Setup → 192.168.4.1 → 2.4GHz Wi-Fi → 保存。再连回同一 Wi-Fi，打开 http://cybertank.local 或设备 IP。
-F. 验收：鱼缸、投喂、时间天气、烟花、GIF、图片、自定义、旋转镜像、BOOT 单击/双击。一次测一项。
-G. 全部通过后，再讨论 25.4mm 分光棱镜的临时摆放、遮光和外壳。不要一开始就粘死。
+C. 安装/确认串口驱动，找到 COM 口，打开网页一键烧录页烧 03_cybertank。完成后按 RST。若屏幕不亮或花屏，再用 01_screen_test 做最小排障，不要直接改主程序。
+D. 配网：手机连 CyberTank-Setup → 192.168.4.1 → 2.4GHz Wi-Fi → 保存。再连回同一 Wi-Fi，打开 http://cybertank.local 或设备 IP。
+E. 验收：鱼缸、投喂、时间天气、烟花、GIF、图片、自定义、旋转镜像、BOOT 单击/双击。一次测一项。
+F. 全部通过后，再讨论 25.4mm 分光棱镜的临时摆放、遮光和外壳。不要一开始就粘死。
 
 如果你有本机终端/文件访问能力：
 - 先用 git 或下载 ZIP 取得仓库，通读上述文件；不要在没看仓库前背引脚。
