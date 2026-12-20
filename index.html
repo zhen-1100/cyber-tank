@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030a12">
+  <meta name="description" content="Cyber Tank 赛博鱼缸：不焊接、网页一键烧录的 ESP32-S3 桌面鱼缸。">
+  <title>Cyber Tank · 赛博鱼缸一键烧录</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050f18'/%3E%3Cpath d='M12 32c8-12 20-15 30-6l10-7v26l-10-7c-10 9-22 6-30-6z' fill='%2367e8ff'/%3E%3Ccircle cx='23' cy='29' r='3' fill='%23030a12'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #030a12;
+      --panel: rgba(7, 19, 29, .82);
+      --line: rgba(103, 232, 255, .18);
+      --cyan: #67e8ff;
+      --cyan-2: #26b9df;
+      --pink: #ff6ad5;
+      --text: #effbff;
+      --muted: #8aa5b5;
+      --warn: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 520px at 86% -10%, rgba(255, 80, 210, .12), transparent 62%),
+        radial-gradient(820px 560px at 6% 0, rgba(0, 130, 255, .17), transparent 58%),
+        linear-gradient(180deg, #07131f 0, var(--bg) 46%, #02070c 100%);
+      overflow-x: hidden;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 44px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 44px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 1.5px; font-size: 14px; color: #eafcff; }
+    .brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); display: inline-block; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+    .navlinks a { color: var(--muted); }
+    .navlinks a:hover { color: var(--cyan); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr); gap: 42px; align-items: center; }
+    .kicker { color: var(--cyan); letter-spacing: 3.5px; font-size: 11px; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { margin: 0; font-size: clamp(34px, 6vw, 65px); line-height: 1.04; letter-spacing: -1px; color: #f2fdff; text-shadow: 0 0 45px rgba(103, 232, 255, .28); }
+    h1 span { color: var(--cyan); }
+    .lead { margin: 20px 0 0; color: #a9c2cf; font-size: 16px; line-height: 1.85; max-width: 620px; }
+    .lead b { color: #dffaff; font-weight: 600; }
+    .cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .flashbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(103, 232, 255, .08);
+      border: 1px solid rgba(103, 232, 255, .28);
+      --esp-tools-button-color: #67e8ff;
+      --esp-tools-button-text-color: #031018;
+      --esp-tools-button-border-radius: 999px;
+      box-shadow: 0 0 34px rgba(103, 232, 255, .12);
+    }
+    .cta-note { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .cta-note b { color: var(--text); }
+    .art { position: relative; justify-self: center; }
+    .art::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: var(--cyan); filter: blur(72px); opacity: .16; }
+    .art img { position: relative; display: block; width: min(100%, 330px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 30px; border: 1px solid rgba(103, 232, 255, .28); box-shadow: 0 32px 90px rgba(0, 0, 0, .55), 0 0 0 10px rgba(103, 232, 255, .025); }
+    .art .tag { position: absolute; right: -12px; bottom: 18px; background: #06131d; border: 1px solid rgba(103, 232, 255, .35); border-radius: 999px; padding: 8px 12px; font-size: 11px; color: #bdf6ff; box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 54px; }
+    .step { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px; backdrop-filter: blur(14px); }
+    .step .num { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+    .step h2 { margin: 9px 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; backdrop-filter: blur(14px); }
+    .card h2 { margin: 0 0 12px; font-size: 17px; color: #e8fcff; }
+    .card p { margin: 8px 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .checklist li { color: #b4cdd8; font-size: 13px; line-height: 1.65; padding-left: 22px; position: relative; }
+    .checklist li::before { content: "✓"; color: var(--cyan); position: absolute; left: 0; font-weight: 800; }
+    .note { margin-top: 22px; border-left: 3px solid var(--warn); background: rgba(255, 209, 102, .055); border-radius: 0 16px 16px 0; padding: 14px 16px; color: #d9cba5; font-size: 13px; line-height: 1.75; }
+    .fallback { margin-top: 16px; font-size: 13px; color: var(--muted); line-height: 1.75; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(103, 232, 255, .22); border-radius: 999px; padding: 6px 10px; font-size: 11px; color: #b9f5ff; background: rgba(103, 232, 255, .05); }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(103, 232, 255, .11); color: #617786; font-size: 12px; line-height: 1.8; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    code { color: #cbf5ff; background: rgba(103, 232, 255, .07); border: 1px solid rgba(103, 232, 255, .12); padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .95em; }
+    @media (max-width: 800px) {
+      .wrap { padding-top: 20px; }
+      .nav { margin-bottom: 30px; }
+      .navlinks { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .art { order: -1; }
+      .art img { width: min(62vw, 260px); border-radius: 24px; }
+      .art .tag { right: 2px; bottom: 8px; }
+      .steps, .grid { grid-template-columns: 1fr; }
+      .flashbox { width: 100%; justify-content: center; }
+      .cta { align-items: stretch; }
+      .cta-note { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./"><i></i> CYBER TANK</a>
+      <div class="navlinks">
+        <a href="https://github.com/zhen-1100/cyber-tank">GitHub 仓库</a>
+        <a href="https://github.com/zhen-1100/cyber-tank/blob/main/QUICKSTART.md">新手步骤</a>
+        <a href="https://github.com/zhen-1100/cyber-tank/blob/main/docs/wiring.md">接线</a>
+        <a href="https://github.com/zhen-1100/cyber-tank/blob/main/docs/usage.md">使用</a>
+        <a href="https://github.com/zhen-1100/cyber-tank/blob/main/docs/assembly.md">棱镜</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">ESP32-S3 · 1.54" 240×240 · 免焊接</div>
+        <h1>把鱼缸<br><span>烧进屏幕</span></h1>
+        <p class="lead">
+          <b>Cyber Tank 赛博鱼缸</b>是一套完整的开源硬件 + 软件：ESP32-S3-N16R8、ST7789 小屏、面包板和公对公杜邦线，不用焊接、不用外接电源。烧好后用手机浏览器切换鱼缸、时间天气、烟花、GIF、图片和手绘。
+        </p>
+        <div class="cta">
+          <div class="flashbox">
+            <esp-web-install-button manifest="manifest.json">
+              <span slot="unsupported">当前浏览器不支持 Web Serial，请用 Chrome/Edge 或看下面的备用方案。</span>
+              <span slot="not-allowed">请通过 HTTPS 打开本页（GitHub Pages）后再连接。</span>
+            </esp-web-install-button>
+          </div>
+          <div class="cta-note">
+            <b>Chrome / Edge 桌面版</b><br>
+            点 <b>Connect</b> 选串口 → <b>Install</b> → 按 RST
+          </div>
+        </div>
+        <p class="fallback">
+          不支持网页烧录？下载仓库，双击根目录的 <code>flash.bat</code>，或按
+          <a href="https://github.com/zhen-1100/cyber-tank/blob/main/QUICKSTART.md">QUICKSTART</a> 手动操作。
+        </p>
+      </div>
+      <div class="art">
+        <img src="assets/images/prism-aquarium.jpg" alt="Cyber Tank 25.4mm 分光棱镜鱼缸实拍">
+        <span class="tag">25.4mm 棱镜 · 实拍</span>
+      </div>
+    </section>
+
+    <section class="steps" aria-label="三步开始">
+      <article class="step">
+        <div class="num">STEP 01</div>
+        <h2>先接 8 根线</h2>
+        <p>断电。VCC、BL 接 3V3，GND 接 GND，SCL→GPIO12，SDA→GPIO11，CS→GPIO10，DC→GPIO9，RST→GPIO8。<b>5V 不接。</b></p>
+      </article>
+      <article class="step">
+        <div class="num">STEP 02</div>
+        <h2>浏览器点两下</h2>
+        <p>USB 线插开发板的 <b>COM</b> 口。点上面的 Connect 选择串口，再点 Install。安装结束后按一下板子 RST。</p>
+      </article>
+      <article class="step">
+        <div class="num">STEP 03</div>
+        <h2>手机配网，开玩</h2>
+        <p>手机连 <code>CyberTank-Setup</code>，打开 <code>http://192.168.4.1</code> 保存 2.4GHz Wi-Fi，再用 <code>http://cybertank.local</code> 控制。</p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>网页烧录前确认</h2>
+        <ul class="checklist">
+          <li>屏幕 VCC、BL 都在 3V3，GND 共地，5V 针空着。</li>
+          <li>屏幕 RST 接 GPIO8，不是板子的 RST。</li>
+          <li>用能传数据的 USB-C 线，接板子的 COM 口。</li>
+          <li>电脑装有 CH343 / CH340 / CP2102 等对应串口驱动。</li>
+          <li>没有串口监视器或串口助手占用端口。</li>
+        </ul>
+        <div class="note">
+          这个固件针对 <b>ESP32-S3-N16R8（16MB Flash + OPI PSRAM）</b>。不要刷到 4MB、无 PSRAM 或其他芯片的板子。安装时可以勾选擦除，会清掉设备上的 Wi-Fi 和已上传文件。
+        </div>
+      </article>
+      <article class="card">
+        <h2>出问题先看这里</h2>
+        <p>
+          <b>没有 Connect 按钮：</b>换 Chrome/Edge；确认是 HTTPS 打开的 GitHub Pages 页面。
+        </p>
+        <p>
+          <b>找不到串口：</b>换数据线、装驱动，或按住 BOOT → 按 RST → 松开 BOOT 再试。
+        </p>
+        <p>
+          <b>烧完屏幕不亮：</b>先烧 <code>01_screen_test</code>，按接线表逐根查。
+        </p>
+        <p>
+          <a href="https://github.com/zhen-1100/cyber-tank/blob/main/docs/troubleshooting.md">完整排障表</a> ·
+          <a href="https://github.com/zhen-1100/cyber-tank/blob/main/docs/hardware.md">硬件与实物照片</a> ·
+          <a href="https://github.com/zhen-1100/cyber-tank/blob/main/AI_PROMPT.md">让 AI 带我完成</a>
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      <span>Cyber Tank · 赛博鱼缸 · MIT License · 无焊接，不接 5V。</span>
+      <span><a href="https://github.com/zhen-1100/cyber-tank">github.com/zhen-1100/cyber-tank</a></span>
+    </footer>
+  </main>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+  <script>
+    if (!('serial' in navigator)) {
+      document.querySelectorAll('.flashbox').forEach(function (el) {
+        el.style.opacity = '.55';
+      });
+    }
+  </script>
+</body>
+</html>

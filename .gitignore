@@ -1,0 +1,28 @@
+# 本地工作区、浏览器配置、抓取资料、私人备份
+_work/
+
+# 真实 Wi-Fi 密码，只留在本机
+secrets.h
+secrets.local.h
+
+# 用户上传的第三方 GIF/视频，不随源码分发
+user_gif/
+*.gif.bak
+*.mp4
+
+# Arduino / 编辑器 / 系统垃圾
+build/
+*.elf
+*.map
+*.bin.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编译产物缓存。发布镜像由 tools/build_firmware.ps1 明确生成到 firmware/
+*.o
+*.d
+*.a
+*.su
