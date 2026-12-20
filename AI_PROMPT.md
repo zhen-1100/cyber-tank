@@ -57,7 +57,7 @@ AI 如果不知道先看哪里，可以按这个顺序：
 7. `docs/usage.md`：网页功能、上传限制、BOOT 按键。
 8. `docs/assembly.md`：25.4mm 棱镜的临时摆放、遮光、尺寸关系。
 9. `docs/extend.md`：源码结构、加模式、编译发布。
-10. `assets/images/` 与 `assets/images/wiring-diagram.svg`：可以直接查看开发板、屏幕引脚、面包板、25.4mm 棱镜实拍和接线。
+10. `assets/images/` 与 `assets/images/wiring-diagram.svg`：可以直接查看开发板、屏幕引脚、面包板、25.4mm 棱镜实拍、当前手机界面截图和接线。
 
 ## 关于“AI 直接帮我完成”
 

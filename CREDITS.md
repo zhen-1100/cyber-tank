@@ -15,6 +15,6 @@ Cyber Tank 是一个站在开源社区肩膀上的项目，感谢以下作者和
 ## 素材说明
 
 - `03_cybertank` 中的小丑鱼、水母、水草、珊瑚、气泡和鱼食素材由本项目原创绘制并转为代码，用于 240×240 屏幕显示。
-- 旧的合成效果图和旧手机界面截图已从仓库移除；现在的效果图是作者 25.4mm 分光棱镜实拍。
+- 旧的合成效果图和旧手机界面截图已从仓库移除；现在的效果图是作者 25.4mm 分光棱镜实拍，`webui-controls.png` 是当前控制页截图。
 - `assets/images/board-pinout.jpg`、`breadboard-wiring.jpg`、`breadboard-top.jpg`、`screen-pins.jpg`、`hardware-setup.jpg`、`prism-aquarium.jpg`、`prism-fireworks.jpg` 是作者实物拍摄，仅用于说明本项目的接线和效果。
 - 仓库不包含用户上传的第三方动画、影视截图、字体或音乐。`user_gif/` 中的测试素材已被排除。

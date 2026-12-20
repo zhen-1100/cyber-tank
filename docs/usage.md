@@ -65,6 +65,8 @@ http://cybertank.local
 
 ## 页面能做什么
 
+![手机控制页顶部（当前界面截图）](../assets/images/webui-controls.png)
+
 | 区域 | 功能 |
 |---|---|
 | 顶部 | 显示在线状态、设备内存等 |
