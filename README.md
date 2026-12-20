@@ -108,7 +108,7 @@
 3. 点 **Install / 安装**，等待完成。
 4. 按一下板子的 **RST** 键。
 
-> 这个网页烧录页需要通过 GitHub Pages 访问；如果页面还没开或浏览器不支持 Web Serial，就用下面的 Windows 一键脚本。浏览器烧录要求仓库已公开、Pages 已开启，作者会在确认公开后启用。
+> 网页烧录需要 Chrome / Edge。如果浏览器不支持 Web Serial 或页面打不开，就用下面的 Windows 一键脚本。
 
 #### B. Windows 双击一键烧录
 

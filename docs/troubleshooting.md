@@ -45,7 +45,7 @@
 - 网页必须通过 HTTPS（GitHub Pages）访问；本地打开 `index.html` 不行。
 - 页面没有“Connect”按钮：浏览器不支持，改用 `flash.bat` 或 Arduino IDE。
 - 页面能看到串口但无法安装：先关掉串口监视器，再重新连接；必要时按 BOOT+RST 进下载模式。
-- 页面烧录页还没开：说明 GitHub Pages 还没启用，先用 Windows 一键脚本。
+- 页面打不开：确认访问的是 <https://zhen-1100.github.io/cyber-tank/>，并使用 Chrome/Edge；仍不行就用 Windows 一键脚本。
 
 ### Windows 脚本失败
 

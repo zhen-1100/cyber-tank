@@ -22,7 +22,7 @@
 
 ## 方法 1：网页一键烧录
 
-仓库公开并启用 GitHub Pages 后打开：
+打开：
 
 **<https://zhen-1100.github.io/cyber-tank/>**
 
